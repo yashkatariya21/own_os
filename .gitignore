@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Env (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Test/coverage
+coverage/
+
+# Arena sandbox
+.arena/
