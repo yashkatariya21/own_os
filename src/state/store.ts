@@ -37,6 +37,7 @@ const PILLAR_ATTR: Record<Pillar, string> = {
 // ── store shape ──────────────────────────────────────────────
 interface AppState {
   hydrated: boolean;
+  bootError: string | null;
   quests: Quest[];
   habits: Habit[];
   checkins: HabitCheckIn[];
@@ -107,6 +108,7 @@ interface AppState {
 
 export const useApp = create<AppState>((set, get) => ({
   hydrated: false,
+  bootError: null,
   quests: [], habits: [], checkins: [], streaks: [],
   journal: [], notes: [], xp: [], achievements: [], skills: [],
   timeline: [], projects: [], memories: [], insights: [],
@@ -115,41 +117,51 @@ export const useApp = create<AppState>((set, get) => ({
 
   async hydrate() {
     if (get().hydrated) return;
-    await seedIfEmpty();
-    const [
-      quests, habits, checkins, streaks, journal, notes, xp,
-      achievements, skills, timeline, projects, memories, insights,
-      dashboards, profile, settings, decisions,
-    ] = await Promise.all([
-      getAll<Quest>('quests'), getAll<Habit>('habits'),
-      getAll<HabitCheckIn>('habit_checkins'), getAll<StreakState>('streaks'),
-      getAll<JournalEntry>('journal_entries'), getAll<Note>('notes'),
-      getAll<XpLedgerEntry>('xp_ledger'), getAll<Achievement>('achievements'),
-      getAll<Skill>('skills'), getAll<TimelineEvent>('timeline_events'),
-      getAll<Project>('projects'), getAll<Memory>('memories'),
-      getAll<Insight>('insights'), getAll<Dashboard>('dashboards'),
-      getAll<Profile>('profile'), getAll<Settings>('settings'),
-      getAll<Decision>('decisions'),
-    ]);
-    const events = await loadEvents(2000);
-    bus.hydrate(events);
-    hydrateAchievementCounters(events);
+    try {
+      await seedIfEmpty();
+      const [
+        quests, habits, checkins, streaks, journal, notes, xp,
+        achievements, skills, timeline, projects, memories, insights,
+        dashboards, profile, settings, decisions,
+      ] = await Promise.all([
+        getAll<Quest>('quests'), getAll<Habit>('habits'),
+        getAll<HabitCheckIn>('habit_checkins'), getAll<StreakState>('streaks'),
+        getAll<JournalEntry>('journal_entries'), getAll<Note>('notes'),
+        getAll<XpLedgerEntry>('xp_ledger'), getAll<Achievement>('achievements'),
+        getAll<Skill>('skills'), getAll<TimelineEvent>('timeline_events'),
+        getAll<Project>('projects'), getAll<Memory>('memories'),
+        getAll<Insight>('insights'), getAll<Dashboard>('dashboards'),
+        getAll<Profile>('profile'), getAll<Settings>('settings'),
+        getAll<Decision>('decisions'),
+      ]);
+      const events = await loadEvents(2000);
+      bus.hydrate(events);
+      hydrateAchievementCounters(events);
 
-    set({
-      quests: quests.filter(q => !q.deletedAt),
-      habits: habits.filter(h => !h.deletedAt),
-      checkins, streaks,
-      journal: journal.filter(j => !j.deletedAt),
-      notes: notes.filter(n => !n.deletedAt),
-      xp, achievements, skills,
-      timeline: timeline.filter(t => !t.deletedAt),
-      projects: projects.filter(p => !p.deletedAt),
-      memories: memories.filter(m => !m.deletedAt),
-      insights: insights.filter(i => !i.deletedAt),
-      dashboards, profile: profile[0] ?? null, settings: settings[0] ?? null,
-      decisions: decisions.filter(d => !d.deletedAt),
-      hydrated: true,
-    });
+      set({
+        quests: quests.filter(q => !q.deletedAt),
+        habits: habits.filter(h => !h.deletedAt),
+        checkins, streaks,
+        journal: journal.filter(j => !j.deletedAt),
+        notes: notes.filter(n => !n.deletedAt),
+        xp, achievements, skills,
+        timeline: timeline.filter(t => !t.deletedAt),
+        projects: projects.filter(p => !p.deletedAt),
+        memories: memories.filter(m => !m.deletedAt),
+        insights: insights.filter(i => !i.deletedAt),
+        dashboards, profile: profile[0] ?? null, settings: settings[0] ?? null,
+        decisions: decisions.filter(d => !d.deletedAt),
+        hydrated: true,
+      });
+    } catch (err) {
+      // Never trap the user on the boot screen — surface the error and enter the app
+      console.error('[growthos] hydrate failed:', err);
+      set({
+        hydrated: true,
+        bootError: err instanceof Error ? err.message : String(err),
+      });
+      get().toast('Storage issue on load — app started in reduced mode', 'info');
+    }
   },
 
   // ── quests ───────────────────────────────────────────────

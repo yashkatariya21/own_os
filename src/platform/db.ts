@@ -43,8 +43,8 @@ function shimGet(table: string): unknown[] {
   }
   return Object.values(data);
 }
-function shimPut(table: string, value: { id?: string }): void {
-  const id = value.id ?? 'unknown';
+function shimPut(table: string, value: { id?: string; habitId?: string }): void {
+  const id = String(value.id ?? value.habitId ?? `anon-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
   if (mode === 'memory') {
     if (!mem[table]) mem[table] = new Map();
     mem[table].set(id, value);
@@ -104,24 +104,40 @@ try {
 } catch { mode = 'ls'; }
 
 // ── Core CRUD (works in all modes) ───────────────────────────
+// Object stores are created WITHOUT keyPath, so every put MUST pass an
+// explicit key. Records use id (or habitId for streaks) as that key.
+function keyFor(value: unknown): IDBValidKey {
+  const v = value as Record<string, unknown>;
+  const k = v.id ?? v.habitId;
+  if (typeof k === 'string' && k.length > 0) return k;
+  if (typeof k === 'number') return k;
+  return `anon-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export async function getAll<T>(table: TableName): Promise<T[]> {
   const db = await getDB();
   if (!db) return shimGet(table) as T[];
-  return (await db.getAll(table)) as T[];
+  try {
+    return (await db.getAll(table)) as T[];
+  } catch (err) {
+    console.warn('[growthos] IDB read failed → localStorage', err);
+    mode = 'ls';
+    return shimGet(table) as T[];
+  }
 }
 
 export async function put<T>(table: TableName, value: T): Promise<void> {
   const db = await getDB();
   if (!db) { shimPut(table, value as { id?: string }); return; }
   try {
-    await db.put(table, value);
+    await db.put(table, value, keyFor(value));
   } catch (err) {
     console.warn('[growthos] IDB write failed → localStorage', err);
     mode = 'ls';
     shimPut(table, value as { id?: string });
     return;
   }
-  await markChange(table, 'put', (value as { id?: string }).id ?? 'unknown', value);
+  await markChange(table, 'put', String(keyFor(value)), value);
 }
 
 export async function putBulk<T>(table: TableName, values: T[]): Promise<void> {

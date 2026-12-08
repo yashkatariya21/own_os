@@ -20,9 +20,24 @@ import SettingsPage from './pages/SettingsPage';
 export default function App() {
   const hydrate = useApp((s) => s.hydrate);
   const hydrated = useApp((s) => s.hydrated);
+  const bootError = useApp((s) => s.bootError);
 
   useEffect(() => {
-    void hydrate();
+    // Hard timeout: never trap the user on the boot screen
+    const t = setTimeout(() => {
+      if (!useApp.getState().hydrated) {
+        console.error('[growthos] hydrate timed out');
+        useApp.setState({ hydrated: true, bootError: 'Boot timed out — started in reduced mode' });
+      }
+    }, 8000);
+    void hydrate().catch((err) => {
+      console.error('[growthos] hydrate rejected:', err);
+      useApp.setState({
+        hydrated: true,
+        bootError: err instanceof Error ? err.message : String(err),
+      });
+    });
+    return () => clearTimeout(t);
   }, [hydrate]);
 
   useEffect(() => {
@@ -42,7 +57,13 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter>
+    <>
+      {bootError && (
+        <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 panel px-4 py-2 text-xs" style={{ borderColor: 'var(--warning)', color: 'var(--warning)' }}>
+          Storage notice: {bootError} — data may not persist until resolved.
+        </div>
+      )}
+      <BrowserRouter>
       <AppShell>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
@@ -60,6 +81,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </AppShell>
-    </BrowserRouter>
+      </BrowserRouter>
+    </>
   );
 }
