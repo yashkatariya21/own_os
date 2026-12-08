@@ -1,5 +1,5 @@
 // First-run seed — profile, XP rules, achievements, skills, story, dashboard
-import { getDB, put, getAll } from './db';
+import { put, getAll, type TableName } from './db';
 import { bus } from './eventBus';
 import type {
   Profile, Settings, Dashboard, Skill, TimelineEvent, Achievement,
@@ -153,9 +153,8 @@ const QUOTES = [
 ];
 
 export async function seedIfEmpty(): Promise<boolean> {
-  const db = await getDB();
-  const existing = await db.get('settings', 'settings');
-  if (existing) return false;
+  const existing = await getAll('settings' as TableName);
+  if (existing.length > 0) return false;
 
   const profile: Profile = {
     id: 'profile', schemaVersion: 1,
@@ -218,8 +217,8 @@ export async function seedIfEmpty(): Promise<boolean> {
 }
 
 export async function isSeeded(): Promise<boolean> {
-  const db = await getDB();
-  return !!(await db.get('settings', 'settings'));
+  const existing = await getAll('settings' as TableName);
+  return existing.length > 0;
 }
 
 export { getAll };

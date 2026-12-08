@@ -1,6 +1,7 @@
 // Settings — profile (Digital DNA), theme, AI, gamification, data export/import
 import { useRef, useState } from 'react';
 import { useApp, levelFromXp } from '../state/store';
+import { storageMode } from '../platform/db';
 import { Download, Upload, Sun, Moon, Zap, Brain, User } from 'lucide-react';
 
 const THEMES = [
@@ -152,8 +153,12 @@ export default function SettingsPage() {
           <span className="text-xs font-semibold tracking-wider" style={{ color: 'var(--text-2)' }}>DATA OWNERSHIP</span>
         </div>
         <p className="text-sm mb-3" style={{ color: 'var(--text-2)' }}>
-          Local-first. Your data never leaves this device. Full JSON export always available (NFR-003).
+          Local-first. Your data never leaves this device — saved on every action, restored on every open.
+          Full JSON export always available (NFR-003).
         </p>
+        <div className="text-[11px] mb-3" style={{ color: 'var(--text-3)' }}>
+          Storage: <b style={{ color: 'var(--accent-2)' }}>{storageMode() === 'idb' ? 'IndexedDB (full)' : storageMode() === 'ls' ? 'localStorage (fallback)' : 'memory (session only — export recommended!)'}</b>
+        </div>
         <div className="flex flex-wrap gap-2">
           <button className="btn btn-primary" onClick={doExport}><Download size={14} /> Export full bundle</button>
           <button className="btn" onClick={() => fileRef.current?.click()}><Upload size={14} /> Import export</button>

@@ -1,7 +1,7 @@
 // Central app state — hydrates from IndexedDB, writes through, emits bus events
 import { create } from 'zustand';
 import {
-  getAll, put, del, loadEvents, exportAll, importAll, getDB,
+  getAll, put, del, loadEvents, exportAll, importAll,
 } from '../platform/db';
 import { bus } from '../platform/eventBus';
 import { seedIfEmpty, uid, XP_RULES, ACHIEVEMENT_DEFS } from '../platform/seed';
