@@ -35,7 +35,7 @@ const PILLAR_ATTR: Record<Pillar, string> = {
 };
 
 // ── store shape ──────────────────────────────────────────────
-interface AppState {
+export interface AppState {
   hydrated: boolean;
   bootError: string | null;
   quests: Quest[];

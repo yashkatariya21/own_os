@@ -4,7 +4,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, ListChecks, Repeat, BookOpen, StickyNote, GitBranch,
   Award, BarChart3, ScrollText, FolderKanban, Brain, Home, Settings as Cog,
-  Search, Bell, Sun, Moon, Zap, X, Trophy, ArrowUp, Sparkles,
+  Search, Bell, Sun, Moon, Zap, X, Trophy, ArrowUp, Sparkles, Bot,
 } from 'lucide-react';
 import { useApp } from '../state/store';
 import { bus } from '../platform/eventBus';
@@ -22,6 +22,7 @@ const NAV = [
   { to: '/projects', icon: FolderKanban, label: 'Projects' },
   { to: '/ai', icon: Brain, label: 'AI Brain' },
   { to: '/growth-corner', icon: Home, label: 'Growth Corner' },
+  { to: '/agents', icon: Bot, label: 'AI Organization' },
   { to: '/settings', icon: Cog, label: 'Settings' },
 ];
 

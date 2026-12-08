@@ -10,6 +10,7 @@ export const TABLES = [
   'journal_entries', 'notes', 'xp_ledger', 'xp_rules', 'achievements', 'skills',
   'timeline_events', 'projects', 'memories', 'insights', 'dashboards',
   'profile', 'settings', 'decisions', 'meta',
+  'agent_runs', 'approvals', 'agent_messages',
 ] as const;
 
 export type TableName = (typeof TABLES)[number];
@@ -77,7 +78,7 @@ function shimClear(table: string): void {
 async function getDB(): Promise<IDBPDatabase | null> {
   if (mode !== 'idb') return null;
   if (!dbPromise) {
-    dbPromise = openDB('growthos', 1, {
+    dbPromise = openDB('growthos', 2, {
       upgrade(db) {
         for (const t of TABLES) {
           if (!db.objectStoreNames.contains(t)) db.createObjectStore(t);

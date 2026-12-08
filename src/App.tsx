@@ -16,6 +16,7 @@ import ProjectsPage from './pages/ProjectsPage';
 import AIPage from './pages/AIPage';
 import GrowthCornerPage from './pages/GrowthCornerPage';
 import SettingsPage from './pages/SettingsPage';
+import AgentsPage from './pages/AgentsPage';
 
 export default function App() {
   const hydrate = useApp((s) => s.hydrate);
@@ -41,7 +42,16 @@ export default function App() {
   }, [hydrate]);
 
   useEffect(() => {
-    if (hydrated) scheduleInsights();
+    if (hydrated) {
+      scheduleInsights();
+      // Agentic OS: hydrate agency state, then run the organization
+      void import('./intelligence/agency/store').then(({ useAgency }) => {
+        void useAgency.getState().hydrateAgency();
+        const t = setTimeout(() => void useAgency.getState().runOrg(true), 2000);
+        const iv = setInterval(() => void useAgency.getState().runOrg(false), 30 * 60 * 1000);
+        return () => { clearTimeout(t); clearInterval(iv); };
+      });
+    }
   }, [hydrated]);
 
   if (!hydrated) {
@@ -78,6 +88,7 @@ export default function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/ai" element={<AIPage />} />
           <Route path="/growth-corner" element={<GrowthCornerPage />} />
+          <Route path="/agents" element={<AgentsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </AppShell>

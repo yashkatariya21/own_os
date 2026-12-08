@@ -1,6 +1,33 @@
 # GrowthOS — Progress Log
 
-## Section 14 — Agentic AI OS ✅ (2026-12-08)
+## Agentic AI OS — IMPLEMENTED ✅ (2026-12-08)
+Build of Volume 12 (Section 14) — the AI company inside the app.
+
+### Built
+- [x] **Agent registry** — 31 agents / 6 departments + CEO (specs: role, responsibilities, tools, escalation, model tier)
+- [x] **CEO orchestrator** — "highest impact action" briefing (8 weighted candidates: overdue main, streak risk, idle project, DSA gap, planning vacuum, tutorial detox, reflection gap, XP collapse)
+- [x] **31 rules-tier workers** — every agent has a real implementation reading live app state
+- [x] **Structured messages** — agent → CEO reports with priority/confidence/status (persisted)
+- [x] **Workflow engine** — 4 chains: shipped→story chapter, mastered→memory milestone, ×10 quests→weekly review, fitness lapse→recovery quest
+- [x] **Approvals inbox** — high-impact actions (story publish, resume bullets, memory importance≥2, quest promote/archive, email drafts) NEVER auto-execute; user = board of directors
+- [x] **Autonomous low-risk** — briefings, insights, activity summaries run without asking
+- [x] **agent_runs audit log** — every decision: agent, duration, confidence, reasoning (persisted)
+- [x] **Agents page** (`/agents`) — CEO briefing card, org chart with expandable agent specs, approvals inbox, activity feed, Run Organization button
+- [x] Auto-run: 2s after boot + every 30 min (when AI enabled)
+- [x] DB v1→v2 migration: +`agent_runs`, `approvals`, `agent_messages`
+- [x] Nav: "AI Organization" in rail
+
+### Gates
+- [x] tsc 0 errors · vite build 359KB (107KB gzip) · all modules 200 on dev server
+
+### Next (agentic roadmap)
+- [ ] LLM tier per-agent (ModelProvider slot already in Vol 4)
+- [ ] Planner year→month→week decomposition UI
+- [ ] Email/Calendar adapters behind approval gates (P5)
+- [ ] Nightly Observe→Optimize loop as scheduled job
+- [ ] Unit tests for CEO scoring + workflow chains
+
+## Section 14 — Agentic AI OS spec ✅ (2026-12-08)
 - Volume 12 added: CEO orchestrator + 6 departments + ~25 agents (normative for AI)
 - Master prompt mission rewritten: "AI company inside one application"
 - Vision §1 updated with the autonomous Life OS framing
