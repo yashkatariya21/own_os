@@ -25,6 +25,17 @@ A highly scalable, AI-powered, modular, deeply customizable, gamified **Life Ope
 | — | Engineering blueprint (event bus, schemas) | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | — | UI references | [docs/refs/](docs/refs/) |
 
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production → dist/
+npm run typecheck  # strict TS
+```
+
+**Phase 1–4 (client) is implemented:** event bus · IndexedDB · export/import · shell + ⌘K · 4 themes · Dashboard widgets · Quests · Habits (streaks + heatmap) · Journal · Notes (wikilinks) · Skill tree · Achievements · Analytics · Story of Yash · Projects · AI Brain (rules-first chat, insights, decision engine) · Growth Corner · Settings (Digital DNA, themes, data ownership).
+
 ## Stack (locked)
 
 - **React 18 + TypeScript + Vite + Tailwind**
