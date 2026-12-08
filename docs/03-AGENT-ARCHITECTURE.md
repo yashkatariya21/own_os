@@ -4,6 +4,12 @@
 > The AI is not one chatbot. It is a **multi-agent system** sharing one memory substrate
 > (event log + Memory Vault + Digital DNA), orchestrated by mode, with explicit
 > escalation rules. Rules-first; LLM-pluggable (Volume 4 §AI).
+>
+> ⚠️ **Section 14 update:** org structure (CEO orchestrator + six departments),
+> structured agent messaging, autonomy policy, and the nightly improvement loop
+> are now normative in **[Volume 12 — Agentic AI OS](./12-AGENTIC-AI-OS.md)**.
+> Where Vol 12 and this volume differ on structure, **Vol 12 wins**. Agent-level
+> specs (inputs/tools/escalation) here remain valid.
 
 ---
 

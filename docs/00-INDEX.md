@@ -23,6 +23,7 @@
 | 8 | [08-DATA-MODEL.md](./08-DATA-MODEL.md) | Database schema & knowledge graph: all entities/relations | ✅ v1.0 |
 | 9 | [09-INTEGRATIONS.md](./09-INTEGRATIONS.md) | Integration specs: GitHub, LeetCode, Google, Spotify… | ✅ v1.0 |
 | 10 | [10-STORY-OF-YASH.md](./10-STORY-OF-YASH.md) | The autobiography module: chapters, timeline, memory seed | ✅ v1.0 |
+| 12 | [12-AGENTIC-AI-OS.md](./12-AGENTIC-AI-OS.md) | **Section 14 — Agentic AI OS: CEO orchestrator, 25 agents, departments, autonomy policy** | ✅ v1.0 |
 | M | [11-MASTER-DEVELOPMENT-PROMPT.md](./11-MASTER-DEVELOPMENT-PROMPT.md) | Master prompt for AI coding teams/agent swarms | ✅ v1.0 |
 | — | [ARCHITECTURE.md](./ARCHITECTURE.md) | Phase 0 engineering blueprint (event bus, schemas, contracts) | ✅ v0.1 |
 | — | [refs/](./refs/) | UI reference screenshots (4 Dribbble shots) | ✅ |
@@ -64,3 +65,4 @@
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0 | 2026-12-08 | Initial 10-volume package + master prompt. UI direction locked from 4 references. |
+| 1.1 | 2026-12-08 | **Section 14 added:** Volume 12 Agentic AI Operating System (owner directive). Master prompt mission rewritten — "AI company inside one application", CEO orchestrator + department agents. Vol 3 superseded by Vol 12 on org structure conflicts. |

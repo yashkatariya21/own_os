@@ -6,9 +6,13 @@
 
 ## 1. One-line vision
 
-**A digital version of myself that continuously learns from my actions, understands my goals, remembers my history, predicts my bottlenecks, and guides me toward becoming the best version of myself.**
+**Build an autonomous, AI-native Life Operating System that acts as my digital headquarters. It should orchestrate specialized AI agents that collaborate to help me plan, learn, build, reflect, make decisions, preserve my life story, and continuously evolve with me over decades. The system should not merely track my life — it should intelligently help me shape it.**
 
 Tagline: *"A Digital Twin that evolves with me."*
+
+> **AI framing (Section 14 / Volume 12):** the AI is not an assistant — it is an
+> **AI company inside one application**: a CEO orchestrator + ~25 specialized
+> agents in six departments. See [12-AGENTIC-AI-OS.md](./12-AGENTIC-AI-OS.md).
 
 ---
 

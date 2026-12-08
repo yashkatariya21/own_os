@@ -21,6 +21,7 @@ A highly scalable, AI-powered, modular, deeply customizable, gamified **Life Ope
 | 8 | Database & Knowledge Graph | [docs/08-DATA-MODEL.md](docs/08-DATA-MODEL.md) |
 | 9 | Integrations | [docs/09-INTEGRATIONS.md](docs/09-INTEGRATIONS.md) |
 | 10 | The Story of Yash | [docs/10-STORY-OF-YASH.md](docs/10-STORY-OF-YASH.md) |
+| 12 | **Agentic AI OS (Section 14)** | [docs/12-AGENTIC-AI-OS.md](docs/12-AGENTIC-AI-OS.md) |
 | M | **Master AI Development Prompt** | [docs/11-MASTER-DEVELOPMENT-PROMPT.md](docs/11-MASTER-DEVELOPMENT-PROMPT.md) |
 | — | Engineering blueprint (event bus, schemas) | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | — | UI references | [docs/refs/](docs/refs/) |
