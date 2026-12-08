@@ -1,5 +1,5 @@
 // Built-in widgets — Volume 5 §5.1 patterns
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useApp, levelFromXp } from '../state/store';
 import { bus } from '../platform/eventBus';
 import { Flame, Zap, CheckCircle2, Circle, Sparkles, Quote as QuoteIcon, PenLine } from 'lucide-react';
@@ -85,7 +85,10 @@ function StreaksWidget() {
 
 function ClockWidget() {
   const [now, setNow] = useState(new Date());
-  useMemo(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
   return (
     <Panel title="Clock">
       <div className="flex-1 flex flex-col items-center justify-center">

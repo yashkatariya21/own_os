@@ -26,7 +26,7 @@ export default function App() {
   }, [hydrate]);
 
   useEffect(() => {
-    if (hydrated) scheduleInsights(useApp.getState());
+    if (hydrated) scheduleInsights();
   }, [hydrated]);
 
   if (!hydrated) {

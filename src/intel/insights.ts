@@ -1,6 +1,5 @@
 // RulesProvider insight watchers (FR-AI-001) — pure, deterministic, no LLM
-import type { useApp } from '../state/store';
-import { today } from '../state/store';
+import { useApp, today } from '../state/store';
 
 type App = ReturnType<typeof useApp.getState>;
 
@@ -126,8 +125,9 @@ export function runRulesInsights(app: App): number {
 
 // Auto-run on hydrate + periodically when app open
 let lastRun = 0;
-export function scheduleInsights(app: App): void {
+export function scheduleInsights(): void {
   const run = () => {
+    const app = (useApp as { getState: () => App }).getState();
     if (!app.settings?.aiEnabled) return;
     if (Date.now() - lastRun < 1000 * 60 * 60) return; // hourly max
     lastRun = Date.now();

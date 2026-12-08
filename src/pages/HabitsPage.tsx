@@ -122,7 +122,7 @@ export default function HabitsPage() {
           return (
             <div
               key={h.id}
-              className="panel p-4 cursor-pointer transition-all group"
+              className="panel p-4 cursor-pointer transition-all group relative"
               style={{ borderColor: done ? 'var(--success)' : undefined }}
               onClick={() => toggleCheckin(h.id, selected)}
             >

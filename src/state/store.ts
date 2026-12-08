@@ -133,6 +133,7 @@ export const useApp = create<AppState>((set, get) => ({
     ]);
     const events = await loadEvents(2000);
     bus.hydrate(events);
+    hydrateAchievementCounters(events);
 
     set({
       quests: quests.filter(q => !q.deletedAt),
@@ -530,8 +531,29 @@ export async function unlockAchievement(defId: string): Promise<void> {
   useApp.getState().toast(`${ach.icon} ${ach.name} unlocked!`, 'achievement');
 }
 
-// Achievement counter checks — subscribed once
+// Achievement counter checks — subscribed once; counters rehydrate from persisted unlocks
 let counters: Record<string, number> = {};
+export function hydrateAchievementCounters(events: { type: string; payload: Record<string, unknown> }[]): void {
+  counters = {};
+  for (const e of events) {
+    const defs = ACHIEVEMENT_DEFS.filter((d) => d.event === e.type);
+    for (const def of defs) {
+      const match = (def as { match?: Record<string, unknown> }).match;
+      if (match) {
+        let ok = true;
+        for (const [k, v] of Object.entries(match)) {
+          if ((e.payload as Record<string, unknown>)[k] !== v) { ok = false; break; }
+        }
+        if (!ok) continue;
+      }
+      if (e.type === 'streak/extended') {
+        const streak = (e.payload as { streak?: number }).streak ?? 0;
+        if (streak < def.target) continue;
+      }
+      counters[def.defId] = (counters[def.defId] ?? 0) + 1;
+    }
+  }
+}
 bus.onAny((e) => {
   const defs = ACHIEVEMENT_DEFS.filter((d) => d.event === e.type);
   if (!defs.length) return;
